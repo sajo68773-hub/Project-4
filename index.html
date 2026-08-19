@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DecodeLabs | Intern Management System</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>🌿 DecodeLabs <span>Intern Management</span></h1>
+    <p class="subtitle">Project 4 — Frontend &amp; Backend Integration</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Global status / error banner -->
+    <div id="banner" class="banner hidden"></div>
+
+    <!-- Add / Edit Intern Form -->
+    <section class="card">
+      <h2 id="formTitle">Add New Intern</h2>
+      <form id="internForm">
+        <input type="hidden" id="internId" />
+
+        <div class="form-row">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="e.g. Sania Sajal" required />
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="e.g. sania@decodelabs.tech" required />
+        </div>
+
+        <div class="form-row">
+          <label for="role">Role</label>
+          <input type="text" id="role" placeholder="e.g. Frontend Intern" required />
+        </div>
+
+        <div class="form-row">
+          <label for="department">Department</label>
+          <select id="department" required>
+            <option value="">Select department</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Marketing">Marketing</option>
+            <option value="HR">HR</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn">Add Intern</button>
+          <button type="button" id="cancelEditBtn" class="secondary hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Interns List -->
+    <section class="card">
+      <div class="list-header">
+        <h2>Interns</h2>
+        <div class="list-controls">
+          <select id="departmentFilter">
+            <option value="">All Departments</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Marketing">Marketing</option>
+            <option value="HR">HR</option>
+          </select>
+          <button id="refreshBtn">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <span>Loading interns…</span>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        No interns found. Add one above 👆
+      </div>
+
+      <div id="internList" class="intern-list"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>DecodeLabs © 2026 · Batch 2026 · Full Stack Training Kit</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
